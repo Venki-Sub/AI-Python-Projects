@@ -328,7 +328,7 @@ AI-Python-Projects/
 | `Could not open webcam` | macOS: *System Settings → Privacy & Security → Camera* → allow your Terminal / VS Code. Close other apps using the camera. |
 | Microphone doesn't work | *Privacy & Security → Microphone* → allow your Terminal / VS Code. |
 | Mouse / keys don't move on macOS | *Privacy & Security → Accessibility* → allow your Terminal / VS Code. |
-| `module 'mediapipe' has no attribute 'solutions'` | Install the pinned version: `pip install mediapipe==0.10.9` |
+| `module 'mediapipe' has no attribute 'solutions'` | Install the pinned version: `pip install mediapipe==0.10.21` |
 | `PyAudio` fails to install | macOS: `brew install portaudio` then `pip install pyaudio`. Windows: `pip install pipwin && pipwin install pyaudio` |
 | Voice not recognised | Speak clearly and a bit longer (short single words are harder), check your internet. |
 | No sound from `say` on Windows | `say` is macOS only — see the comment at the top of `06_talking_computer.py` for Windows. |

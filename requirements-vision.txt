@@ -1,7 +1,8 @@
 # Projects in 01_Starter/ and 02_Vision_and_Voice/
-# Tested with Python 3.9. MediaPipe 0.10.9 still includes the "mp.solutions" API used here.
+# Tested with Python 3.9 and 3.11. MediaPipe 0.10.21 still includes the "mp.solutions" API used here
+# (0.10.9 was removed from PyPI; 0.10.30 and later no longer ship mp.solutions).
 # macOS: run  brew install portaudio  BEFORE installing (needed by PyAudio).
-mediapipe==0.10.9
+mediapipe==0.10.21
 opencv-python
 pyautogui
 pynput
