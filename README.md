@@ -24,6 +24,7 @@ Every line of code is commented so you can read it like a lesson. 📖
 - [02 · Vision & Voice](#-02--vision--voice)
 - [03 · Machine Learning](#-03--machine-learning)
 - [04 · CampusBot](#-04--campusbot)
+- [05 · Model Arena](#-05--model-arena)
 - [Installation](#%EF%B8%8F-installation)
 - [Folder structure](#-folder-structure)
 - [Troubleshooting](#-troubleshooting)
@@ -41,10 +42,11 @@ The folders are numbered in the order we recommend. Start at **01** and climb!
 | [`02_Vision_and_Voice/`](02_Vision_and_Voice) | ⭐⭐ | Control your computer with your **hands** and **voice** | `mediapipe_env` |
 | [`03_Machine_Learning/`](03_Machine_Learning) | ⭐⭐ – ⭐⭐⭐ | scikit-learn, Teachable Machine, a neural network on IMDB | `ml_env` |
 | [`04_CampusBot/`](04_CampusBot) | ⭐⭐⭐ | Your own ChatGPT-style assistant running locally | `04_CampusBot/.venv` |
+| [`05_Model_Arena/`](05_Model_Arena) | ⭐ – ⭐⭐⭐ | Compare **3 AI models** through an online API, then vote | `05_Model_Arena/.venv` |
 
 ```
- 01 Starter  ──►  02 Vision & Voice  ──►  03 Machine Learning  ──►  04 CampusBot
- (5-25 lines)     (control the PC)        (train models)            (LLM chatbot)
+ 01 Starter  ──►  02 Vision & Voice  ──►  03 Machine Learning  ──►  04 CampusBot   ──►  05 Model Arena
+ (5-25 lines)     (control the PC)        (train models)            (local LLM)          (cloud LLMs, API)
 ```
 
 ---
@@ -224,6 +226,31 @@ A chatbot for a school, running **100 % on your computer** with [Ollama](https:/
 
 ---
 
+## 🏟 05 · Model Arena
+
+One question, **three AI models**, side by side: compare the answers, the response time and the tokens, then vote for the best. The models run online, through the [Groq](https://groq.com) API (free plan, you need a key).
+
+<p align="center"><img src="assets/model_arena_race.png" alt="The Model Arena page: an orange banner, then a race track showing the response time of 3 AI models" width="85%"></p>
+<p align="center"><img src="assets/model_arena_answers.png" alt="The 3 answers side by side, the vote buttons and the votes" width="85%"></p>
+
+| File | How to run | What you learn | Level |
+|---|---|---|:-:|
+| [`1_hello_groq.py`](05_Model_Arena/1_hello_groq.py) | `python 1_hello_groq.py` | Your first API call, with a secret key kept safe | ⭐ |
+| [`2_compare_models.py`](05_Model_Arena/2_compare_models.py) | `python 2_compare_models.py` | The same question to 3 models, measuring speed | ⭐⭐ |
+| [`app.py`](05_Model_Arena/app.py) | `streamlit run app.py` | The full arena as a web page, with votes | ⭐⭐⭐ |
+
+```
+                 ┌─► GPT-OSS 20B   ─► answer + time + tokens ─┐
+ your question ──┼─► GPT-OSS 120B  ─► answer + time + tokens ─┼─► 👍 your vote
+                 └─► Qwen 3.8 27B  ─► answer + time + tokens ─┘
+```
+
+> 🔒 Never type personal data: unlike CampusBot, your questions are sent to a company in the USA.
+>
+> 📖 Getting a key, Windows commands and 4 challenges: see the [Model Arena README](05_Model_Arena/README.md).
+
+---
+
 ## ⚙️ Installation
 
 ### 1. Get the code
@@ -265,6 +292,18 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+**🏟 05 Model Arena**
+
+```bash
+cd 05_Model_Arena                        # from the AI-Python-Projects folder
+python3 -m venv .venv
+source .venv/bin/activate                # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env                     # then paste your Groq key in .env
+```
+
+Get a free key on [console.groq.com/keys](https://console.groq.com/keys). Keep it secret: `.env` is never uploaded to GitHub.
 
 ### 3. Run a project
 
@@ -313,6 +352,17 @@ AI-Python-Projects/
 │   ├── chat.py                terminal chatbot
 │   ├── app.py                 Streamlit web chatbot
 │   └── web/                   Next.js website (bonus)
+├── 05_Model_Arena/
+│   ├── 1_hello_groq.py        first API call
+│   ├── 2_compare_models.py    3 models in the terminal
+│   ├── app.py                 Streamlit arena with votes
+│   ├── config.py              models and settings
+│   ├── design.py · style.css  look of the web page
+│   ├── icons/                 SVG icons
+│   ├── .streamlit/            colours and fonts
+│   ├── .env.example           copy it to .env for your key
+│   ├── requirements.txt
+│   └── README.md
 ├── assets/                    images used in this README
 ├── requirements-vision.txt
 ├── requirements-ml.txt
@@ -333,6 +383,8 @@ AI-Python-Projects/
 | Voice not recognised | Speak clearly and a bit longer (short single words are harder), check your internet. |
 | No sound from `say` on Windows | `say` is macOS only — see the comment at the top of `06_talking_computer.py` for Windows. |
 | Quiz maker / CampusBot: connection refused | Start the Ollama app and run `ollama pull llama3.2:3b`. |
+| Model Arena: `No Groq key found` | Copy `.env.example` to `.env` inside `05_Model_Arena` and paste your key after `GROQ_API_KEY=`. |
+| Model Arena: `Limit reached` | You used the free plan's limit for that model. Wait a minute and try again. |
 
 ---
 
