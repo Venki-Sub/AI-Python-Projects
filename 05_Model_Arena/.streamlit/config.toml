@@ -1,0 +1,18 @@
+# Basic colours and font of the web page. Streamlit reads this file when it starts.
+[theme]
+base = "light"
+primaryColor = "#C83200"
+backgroundColor = "#F3F3EE"
+secondaryBackgroundColor = "#FBFBF8"
+textColor = "#302B28"
+borderColor = "#CECEBF"
+font = "Urbanist, sans-serif"
+headingFont = "Urbanist, sans-serif"
+baseRadius = "0px"
+buttonRadius = "full"
+
+[client]
+toolbarMode = "minimal"   # hide the "Deploy" button
+
+[browser]
+gatherUsageStats = false

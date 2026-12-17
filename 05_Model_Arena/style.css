@@ -1,0 +1,107 @@
+/* 05_Model_Arena/style.css
+   The look of the web page. app.py loads this file.
+   Class names starting with "st" belong to Streamlit, the others are ours (see design.py).
+
+   3 free fonts from Google Fonts:
+   Urbanist = titles and answers, Cutive Mono = typewriter notes, DotGothic16 = pixel labels */
+@import url("https://fonts.googleapis.com/css2?family=Cutive+Mono&family=DotGothic16&family=Urbanist:wght@400;500;600;700&display=swap");
+
+:root {
+  --orange: #E93B01;
+  --red: #E00D00;
+  --rust: #C83200;   /* darker orange: easier to read for small text */
+  --cream: #F3F3EE;
+  --ink: #302B28;
+  --line: #CECEBF;
+}
+
+/* Page width. The orange banner touches the top, so no empty space there */
+.stMainBlockContainer { max-width: 1280px; padding: 0 2rem 4rem; }
+.stMain { overflow-x: clip; }
+.stHeader { background: transparent; }
+
+/* ---------- The banner: as wide as the window ---------- */
+.banner {
+  position: relative; box-sizing: border-box; width: 100vw; margin-left: calc(50% - 50vw);
+  background: var(--orange); color: var(--cream); overflow: hidden;
+}
+/* Two giant arrows, drawn with clip-path: a list of x y corners */
+.banner::before, .banner::after {
+  content: ""; position: absolute; top: 0; height: 100%; width: 34rem; background: var(--red);
+  clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 55% 50%);
+}
+.banner::before { right: 17rem; }
+.banner::after { right: -5rem; }
+.banner-text { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 6rem 2rem 3rem; box-sizing: border-box; }
+.banner .banner-title {
+  font-family: Urbanist, sans-serif; font-weight: 600; color: var(--cream); margin: 0; padding: 0;
+  font-size: clamp(4rem, 12vw, 9.5rem); line-height: 0.82; letter-spacing: -0.045em;
+}
+.banner-intro {
+  font-family: "Cutive Mono", monospace; font-size: 1.5rem; line-height: 1.3; letter-spacing: -0.04em;
+  max-width: 34ch; margin: 3.5rem 0 0 auto;
+}
+
+/* ---------- The race track ---------- */
+.lane {
+  display: grid; grid-template-columns: 13rem 1fr 11rem; align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.lane-name { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; }
+.lane-result { font-family: DotGothic16, monospace; font-size: 1.5rem; padding-left: 1.5rem; }
+.lane-result.small { font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* The road ends with a chequered finish line */
+.road { position: relative; height: 76px; }
+.road::after {
+  content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 16px;
+  background: repeating-conic-gradient(var(--cream) 0 25%, var(--ink) 0 50%) 0 0 / 16px 16px;
+}
+/* --distance goes from 0 (start) to 1 (finish). It is set in design.py */
+.runner {
+  position: absolute; top: 18px; width: 40px; height: 40px;
+  left: calc((100% - 60px) * var(--distance));
+  animation: run 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.runner img { display: block; }
+@keyframes run { from { left: 0; } }
+.track-note { font-family: "Cutive Mono", monospace; letter-spacing: -0.04em; margin: 1rem 0 0; }
+
+/* ---------- Question box and buttons ---------- */
+[data-testid="stForm"] { border: 0; padding: 2rem 0 1rem; }
+[data-testid="stForm"] [data-testid="stWidgetLabel"] p { font-size: 2rem; font-weight: 600; letter-spacing: -0.03em; }
+.stTextArea textarea { font-size: 1.2rem; }
+[data-testid="stForm"] [data-testid="stCaptionContainer"] { color: var(--ink); opacity: 1; }
+[data-testid="stForm"] [data-testid="stCaptionContainer"] p { font-family: "Cutive Mono", monospace; font-size: 1rem; letter-spacing: -0.04em; }
+.stButton button, .stFormSubmitButton button { padding: 0.5rem 1.25rem; }
+.stButton button p, .stFormSubmitButton button p {
+  font-family: DotGothic16, monospace; font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.stButton button:not(:disabled) { color: var(--rust); border-color: var(--rust); background: transparent; }
+.stButton button:not(:disabled):hover { color: var(--cream); background: var(--rust); }
+
+/* ---------- Answers and votes: columns separated by thin lines ---------- */
+.stHeading h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 600; letter-spacing: -0.03em; }
+.st-key-answers, .st-key-votes { border: 1px solid var(--line); }
+:is(.st-key-answers, .st-key-votes) .stColumn { padding: 1.75rem; }
+:is(.st-key-answers, .st-key-votes) .stColumn + .stColumn { border-left: 1px solid var(--line); }
+.model-head { display: flex; align-items: center; gap: 0.9rem; }
+.model-head img { flex: none; }
+.model-name { font-size: 1.6rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
+.model-facts { font-family: "Cutive Mono", monospace; letter-spacing: -0.04em; margin-top: 0.25rem; }
+.votes { margin-left: auto; font-family: DotGothic16, monospace; font-size: 2.75rem; line-height: 1; }
+
+/* Titles written by the models must stay smaller than ours */
+.st-key-answers .stMarkdown :is(h1, h2, h3, h4) { font-size: 1.2rem; padding: 0.5rem 0 0.25rem; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  .stMainBlockContainer { padding: 0 1.25rem 3rem; }
+  .banner-text { padding: 5rem 1.25rem 2rem; }
+  .banner-intro { margin: 2rem 0 0; font-size: 1.5rem; }
+  .lane { grid-template-columns: 1fr auto; padding-top: 1rem; }
+  .road { grid-column: 1 / -1; grid-row: 2; }
+  :is(.st-key-answers, .st-key-votes) .stColumn + .stColumn { border-left: 0; border-top: 1px solid var(--line); }
+}
+/* Some people switch animations off on their computer: respect it */
+@media (prefers-reduced-motion: reduce) { .runner { animation: none; } }

@@ -1,0 +1,5 @@
+# Model Arena (all 3 scripts) - also needs a free Groq key: https://console.groq.com/keys
+# Tested with Python 3.9.
+groq
+streamlit
+python-dotenv
